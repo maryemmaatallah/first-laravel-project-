@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{{--<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -40,5 +40,20 @@
             @endif
 
         </body>
- </html>
+ </html>--}
 
+@extends('layouts.app')
+@section('title', 'Accueil')
+@section('content')
+    <h1>Liste des Produits</h1>
+    @if (count($produits) > 0)
+        @foreach ($produits as $produit)
+            <div class="produit">
+                <h3>{{ $produit['nom'] }}</h3>
+                <p>Prix : {{ $produit['prix'] }} €</p>
+            </div>
+        @endforeach
+    @else
+        <p>Aucun produit disponible.</p>
+    @endif
+@endsection

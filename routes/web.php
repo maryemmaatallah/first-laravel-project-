@@ -1,30 +1,36 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\TaskController;
+/*Route::get('/', function () {
     return view('welcome');
 });
 // Route 2 : Page À propos
-Route::get('/about', function () {
+/*Route::get('/about', function () {
     return '<h1>À propos de nous</h1>
             <p>Nous sommes une équipe Laravel !</p>';
 });
+Route::get('/about', [PageController::class, 'about']);
 // Route 3 : Contact
-Route::get('/contact', function () {
+/*Route::get('/contact', function () {
     return '<h1>Contactez-nous</h1>
             <p>Email : contact@laravel.com</p>';
 });
+Route::get('/contact', [PageController::class, 'contact']);
+
 
 
 // Route 4 : Services
-Route::get('/services', function () {
+/*Route::get('/services', function () {
     return '<h1>Nos Services</h1>
             <ul>
                 <li>Développement Web</li>
                 <li>Applications Mobile</li>
             </ul>';
-});
+});*/
+/*Route::get('/services', [PageController::class, 'services']);
+
 // Route avec paramètre obligatoire
 Route::get('/utilisateur/{nom}', function ($nom) {
     return "<h1>Profil de $nom</h1>
@@ -69,6 +75,8 @@ Route::get('/equipe/{membre?}', function ($membre = null) {
 
     return "Ce membre n'existe pas";
 });
+Route::get('/', [PageController::class, 'home']);
+
 Route::get('/profil', function () {
     return view('profil', [
         'nom'   => 'Alice',
@@ -86,5 +94,11 @@ Route::get('/produits', function () {
     ];
 
     return view('produits', ['produits' => $produits]);
-});
+});*/
 
+//tp3
+// Redirige / vers la liste des tâches
+Route::get('/', fn() => redirect()->route('tasks.index'));
+
+// Génère automatiquement les 7 routes CRUD
+Route::resource('tasks', TaskController::class);
