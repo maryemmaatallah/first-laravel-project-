@@ -100,5 +100,8 @@ Route::get('/produits', function () {
 // Redirige / vers la liste des tâches
 Route::get('/', fn() => redirect()->route('tasks.index'));
 
+// Route page services (hors bloc commenté historique)
+Route::get('/services', [PageController::class, 'services'])->name('services');
+
 // Génère automatiquement les 7 routes CRUD
 Route::resource('tasks', TaskController::class);

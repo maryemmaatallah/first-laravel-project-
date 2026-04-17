@@ -2,89 +2,89 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Mon Site Laravel')</title>
+    <title>Gestion des tâches</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    body {
+        background: #f4f6f9;
+        font-family: Arial, sans-serif;
+    }
 
-        body {
-            font-family: Arial, sans-serif;
-        }
+    .container {
+        margin-top: 40px;
+    }
 
-        /* Navigation */
-        nav {
-            background: #FF2D20;
-            padding: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
+    /* Card */
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+    .card-header {
+        background: linear-gradient(135deg, #4e73df, #1cc88a);
+        color: white;
+        border-radius: 15px 15px 0 0;
+        padding: 15px;
+    }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            padding: 10px 15px;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
+    /* Table */
+    .table thead {
+        background-color: #4e73df;
+        color: white;
+    }
 
-        nav a:hover {
-            background: rgba(255,255,255,0.2);
-        }
+    .table tbody tr:hover {
+        background-color: #f1f1f1;
+    }
 
-        /* Contenu */
-        .container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 20px;
-        }
+    /* Buttons */
+    .btn {
+        border-radius: 10px;
+        padding: 8px 15px;
+        font-weight: 500;
+    }
 
-        /* Footer */
-        footer {
-            background: #333;
-            color: white;
-            text-align: center;
-            padding: 30px;
-            margin-top: 50px;
-        }
+    .btn-primary {
+        background: #4e73df;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: #2e59d9;
+    }
+
+    .btn-success {
+        background: #1cc88a;
+        border: none;
+    }
+
+    .btn-success:hover {
+        background: #17a673;
+    }
+
+    .btn-secondary {
+        background: #858796;
+        border: none;
+    }
+
+    .btn-secondary:hover {
+        background: #6c757d;
+    }
+
+    h2, h4 {
+        font-weight: bold;
+    }
     </style>
-
-    @yield('styles')
 </head>
 <body>
 
-    {{-- Navigation --}}
-    <nav>
-        <ul>
-            <li><a href="/">Accueil</a></li>
-            <li><a href="/about">À propos</a></li>
-            <li><a href="/services">Services</a></li>
-            <li><a href="/contact">Contact</a></li>
-        </ul>
-    </nav>
+<div class="container">
+    @yield('content')
+</div>
 
-    {{-- Contenu principal --}}
-    <div class="container">
-        @yield('content')
-    </div>
-
-    {{-- Footer --}}
-    <footer>
-        <p>&copy; {{ date('Y') }} Mon Site Laravel. Tous droits réservés.</p>
-    </footer>
-
-    @yield('scripts')
 </body>
 </html>
