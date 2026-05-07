@@ -13,5 +13,11 @@ class Task extends Model
            'title',
            'description',
            'completed',
+           'user_id',
        ];
+    // Relation : une tache appartient a un utilisateur
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
